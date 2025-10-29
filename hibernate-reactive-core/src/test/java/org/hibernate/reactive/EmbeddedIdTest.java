@@ -40,7 +40,7 @@ public class EmbeddedIdTest extends BaseReactiveTest {
 
 	@BeforeEach
 	public void populateDb(VertxTestContext context) {
-		test( context, getMutinySessionFactory().withTransaction( s -> s.persistAll( pizza, schnitzel ) ) );
+		test( context, getMutinySessionFactory().withStatelessTransaction( s -> s.insertAll( pizza, schnitzel ) ) );
 	}
 
 	@Test
